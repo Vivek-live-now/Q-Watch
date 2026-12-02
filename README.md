@@ -3,11 +3,16 @@
 > **The Ultimate James Bond "First Light" Tactical Smartwatch & Cyber-Deck**  
 > Engineered on the **ESP32-S3 SuperMini** with 2MB PSRAM, 4MB Flash, Xtensa LX7 SIMD Vector Acceleration, GDMA Asynchronous OLED Engine, Flipper Zero/Bruce IR Subsystem, Micro-ELF Relocatable App Store, Wireless Recon Suite, and Native Android Jetpack Compose Companion.
 
+| Tactical HUD (`OP: MISSION READY`) | Hardware Prototype | Dasai Mochi Emote Pet |
+| :---: | :---: | :---: |
+| ![Tactical Watch Face](docs/images/watchface_tactical.jpg) | ![Q-Watch Hardware Front](docs/images/hardware_front.jpg) | ![Dasai Mochi Pet](docs/images/mochi_pet.jpg) |
+
 ---
 
 ## 📑 Table of Contents
 
 - [Overview](#-overview)
+- [Hardware & Build Gallery](#-hardware--build-gallery)
 - [System Architecture & Hardware Specs](#-system-architecture--hardware-specs)
   - [Hardware Specifications](#hardware-specifications)
   - [Pinout & GPIO Allocation](#pinout--gpio-allocation)
@@ -67,6 +72,20 @@ The **007 Q-Watch** is an open-source, James Bond-inspired wearable computer, ta
 - **On-Device TinyML Gesture AI**: Real-time wrist gesture classification powered by INT8 SIMD-accelerated neural network inference on MPU-6500 6-DOF data.
 - **Multi-Tier Power Governor**: 4 dynamic profiles (Performance 240MHz, Balanced 160MHz Light Sleep, Endurance 80MHz Deep Sleep, Custom), 5-page Battery Cockpit HUD, dual hardware EXT1 wakeup, raise-to-wake wrist tracking, and silent background sensor logging.
 - **Native Android Companion App**: Cyberpunk OLED Jetpack Compose companion app supporting live display canvas mirroring with virtual D-Pad, sensor telemetry cockpit, OTA `.qapp` sideloading, notification forwarding (SMS/calls/WhatsApp), and atomic time/weather syncing.
+
+---
+
+## 📸 Hardware & Build Gallery
+
+Point-to-point dual-perfboard prototype built around the **ESP32-S3 SuperMini**, **1.3" SH1106 SPI OLED**, and full tactical sensor stack.
+
+| Front View (Assembled) | Top MCU & Power Board | Bottom Sensor Deck | Close-Up: USB-C, Rocker & BME280 |
+| :---: | :---: | :---: | :---: |
+| ![Hardware Front](docs/images/hardware_front.jpg) | ![Top Board Layout](docs/images/hardware_top_board.jpg) | ![Bottom Sensor Deck](docs/images/hardware_sensor_deck.jpg) | ![Hardware Close-Up](docs/images/hardware_closeup.jpg) |
+
+| Point-to-Point Wiring & Pin Map | Soldering ESP32-S3 Magnet Wires | Stacked Dual-Perfboard Profile | External 2.4 GHz Antenna Mod |
+| :---: | :---: | :---: | :---: |
+| ![Wiring Diagram](docs/images/wiring_diagram.jpg) | ![Soldering ESP32-S3](docs/images/making_of_01_soldering_esp32.jpg) | ![Stacked Dual Perfboard](docs/images/making_of_02_stacked_sandwich.jpg) | ![External 2.4GHz Antenna Mod](docs/images/making_of_03_antenna_mod.jpg) |
 
 ---
 
@@ -188,6 +207,10 @@ Q-Watch features four distinct switchable watch faces and a full suite of precis
 - **Tactical / Mission Face**: Military HUD interface integrating live QMC5883P compass heading (`HDG 000° M`), BME280 barometric altitude (`ALT 000m`), 24-hour military timestamp, step progress bar against daily goal, battery gauge, and mission stopwatch indicator.
 
 *Quick Switching*: Press `[UP]` or `[DOWN]` on the `HOME` screen to immediately cycle through all four watch faces. Preferences are automatically saved to LittleFS.
+
+| Digital (Dark) | Digital (Inverted Light) | Analog Dial | Retro Casio | Tactical 007 HUD |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Digital Dark](docs/images/watchface_digital_dark.jpg) | ![Digital Light](docs/images/watchface_digital_light.jpg) | ![Analog Watch Face](docs/images/watchface_analog.jpg) | ![Casio Watch Face](docs/images/watchface_casio.jpg) | ![Tactical Watch Face](docs/images/watchface_tactical.jpg) |
 
 #### Clock Suite Applications (`MAIN MENU -> CLOCK`)
 - **Tactical Stopwatch (Chronograph)**: High-precision stopwatch with millisecond readout (`MM:SS.hh`) and split lap recording for up to 8 laps. `[OK]` starts and records split laps, `[UP]` pauses and resumes, and `[DOWN]` resets.
@@ -356,6 +379,10 @@ An ultra-lightweight procedural vector animation pet inspired by Dasai Mochi.
   - Friendship Level progression (Level 1–10) with persistent saving.
   - Short `[CANCEL]`: Toggles between full-screen face and the Stats Cockpit (Happiness, Hunger, Friendship, Battery, Steps).
 
+<p align="center">
+  <img src="docs/images/mochi_pet.jpg" alt="Dasai Mochi Emote Pet on OLED" width="360" />
+</p>
+
 ---
 
 ### 10. Polyphonic Chiptune Synthesizer & Beat Maker
@@ -410,6 +437,10 @@ Visual status indicators driven by the onboard addressable RGB LED on **GPIO 48*
 - **360° Compass Hue Blending**: Dynamically blends LED color continuously across the color wheel based on QMC5883P compass heading.
 - **Brightness Scaling**: Variable duty cycle scaling from 10% to 100% to conserve battery.
 
+<p align="center">
+  <img src="docs/images/led_control.jpg" alt="WS2812 Tactical RGB LED Control" width="360" />
+</p>
+
 ---
 
 ### 13. Micro-ELF Dynamic App Engine & Q-Apps
@@ -453,6 +484,10 @@ A lightweight streaming 1-bit animation player for boot splashes, UI effects, an
 - **Custom Boot Splash**: Cold boot plays `/boot/boot.anim` or `/boot/boot.bmp`, or falls back to the MI6 tactical radar sweep. Pressing any button instantly skips the boot animation.
 - **CLI Packing Tool (`tools/anim_packer.py`)**: Python tool to convert GIF, MP4, and image sequences into `.anim` files with Bayer 4x4 spatial dithering.
 
+| Streaming Animation Frame 1 | Streaming Animation Frame 2 |
+| :---: | :---: |
+| ![Animation Engine Frame 1](docs/images/animation_engine_1.jpg) | ![Animation Engine Frame 2](docs/images/animation_engine_2.jpg) |
+
 ---
 
 ### 15. LittleFS File Manager & Web File Server
@@ -486,6 +521,10 @@ Sophisticated power lifecycle management designed to maximize battery life acros
 - **Page 3 (Sleep Engine)**: Configures sleep engines (`LIGHT SLEEP`, `DEEP SLEEP`, `DISPLAY OFF`, `ULP SENTRY`), pedometer toggle, and raise-to-wake gesture sensitivity.
 - **Page 4 (Load Shedding)**: Subsystem power cuts (Radio Cut on lock, RGB LED mute, Audio mute, low-battery cutoff at `3.20V`).
 - **Page 5 (ULP Sentinel Lab)**: Telemetry HUD displaying ULP RISC-V coprocessor execution status, RTC SLOW RAM allocation (8192 bytes), and wake trigger tallies.
+
+<p align="center">
+  <img src="docs/images/power_cockpit.jpg" alt="Power Cockpit Page 1/5" width="360" />
+</p>
 
 #### Wakeup & Background Logging
 - **Dual Hardware Wakeup**: ESP32-S3 `EXT1` active-low wakeup on **GPIO 21** (`BTN_CANCEL`) and **GPIO 8** (`MPU_INT` motion interrupt).
@@ -596,7 +635,7 @@ Q-Watch/
 │   └── tilt_game/             # 6-axis IMU physics tilt ball
 ├── boards/                    # Custom PlatformIO board definitions (esp32s3_supermini)
 ├── data/                      # LittleFS filesystem assets (configs, animations, remotes)
-├── docs/                      # Architectural specifications (qlink_spec.md, anim_market_spec.md)
+├── docs/                      # Architectural specs & hardware/UI gallery (`docs/images/`)
 ├── include/                   # Firmware C++ header files
 │   ├── air_mouse.h            # BLE HID air mouse engine
 │   ├── anim_engine.h          # Streaming 1-bit animation player
